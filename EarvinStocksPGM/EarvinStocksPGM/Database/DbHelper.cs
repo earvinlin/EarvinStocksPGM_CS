@@ -5,7 +5,7 @@ using System.Data;
 public static class DbHelper
 {
     private static string ConnStr = "Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
-    
+
     public class StockData
     {
         public String StockNo { get; set; }
@@ -26,8 +26,9 @@ public static class DbHelper
 
     public static StockData[] TestConnectDB(String stockNo)
     {
-        string connStr =
-    "Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
+        // 20261209 connect to remote mariadb
+//        string connStr ="Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
+        string connStr = "Server=172.16.109.1;Database=stocksdb;User ID=earvin;Password=Test123456!;";
 
         using var conn = new MySqlConnection(connStr);
 
