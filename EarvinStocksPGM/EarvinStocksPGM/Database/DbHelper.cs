@@ -26,9 +26,10 @@ public static class DbHelper
 
     public static StockData[] TestConnectDB(String stockNo)
     {
-        // 20261209 connect to remote mariadb
-//        string connStr ="Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
-        string connStr = "Server=172.16.109.1;Database=stocksdb;User ID=earvin;Password=Test123456!;";
+        // 20261210 連線本機資料庫
+        string connStr ="Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
+        // 20261210 連線macnb資料庫
+//        string connStr = "Server=192.168.0.97;Database=stocksdb;User ID=root;Password=lin32ledi;";
 
         using var conn = new MySqlConnection(connStr);
 
