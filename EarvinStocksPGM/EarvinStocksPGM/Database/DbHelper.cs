@@ -4,7 +4,8 @@ using System.Data;
 
 public static class DbHelper
 {
-    private static string ConnStr = "Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
+ //   private static string ConnStr = "Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
+    private static string ConnStr = "Server=172.16.109.1;Database=stocksdb;User ID=root;Password=lin32ledi;";
 
     public class StockData
     {
@@ -27,9 +28,9 @@ public static class DbHelper
     public static StockData[] TestConnectDB(String stockNo)
     {
         // 20261210 連線本機資料庫
-        string connStr ="Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
+//        string connStr ="Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
         // 20261210 連線macnb資料庫
-//        string connStr = "Server=192.168.0.97;Database=stocksdb;User ID=root;Password=lin32ledi;";
+        string connStr = "Server=172.16.109.1;Database=stocksdb;User ID=root;Password=lin32ledi;";
 
         using var conn = new MySqlConnection(connStr);
 

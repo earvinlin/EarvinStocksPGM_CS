@@ -25,9 +25,11 @@ namespace EarvinStocksPGM.Modules
     {
         public static StockData[] GetStockData(String stockNo)
         {
-            string connStr = "Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
-
-            using var conn = new MySqlConnection(connStr);
+            // 20261213 改用DbHelper Connection
+//            string connStr = "Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
+//            using var conn = new MySqlConnection(connStr);
+    
+            using var conn = DbHelper.GetConnection();
             try
             {
                 conn.Open();
@@ -40,7 +42,9 @@ namespace EarvinStocksPGM.Modules
                 string sql = "SELECT DATE, START_PRICE, HIGH_PRICE, LOW_PRICE, END_PRICE, VOLUME, MARGIN_PURCHASE, SHORT_SELLING, " +
                     "foreign_stock, sit_and_cb_stock, self_employed_stock, legal_person_stock FROM TAIWAN_DATA_POLARIS_STOCKS " +
                     "WHERE STOCK_NO = @stock_no ORDER BY DATE ";
-                MySqlCommand cmd = new MySqlCommand(sql, conn);
+                // 20261213 優化
+                // MySqlCommand cmd = new MySqlCommand(sql, conn);
+                using var cmd = new MySqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@stock_no", stockNo);
                 MySqlDataReader reader = cmd.ExecuteReader();
                 DataTable dt = new DataTable();
