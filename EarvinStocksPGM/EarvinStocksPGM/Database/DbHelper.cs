@@ -6,8 +6,8 @@ public static class DbHelper
 {
  //   private static string ConnStr = "Server=localhost;Database=stocksdb;User ID=root;Password=lin32ledi;";
     // 20261210 連線macnb資料庫
-    //    private static string ConnStr = "Server=172.16.109.1;Database=stocksdb;User ID=root;Password=lin32ledi;";
-    private static string ConnStr = "Server=192.168.1.148;Database=stocksdb;User ID=root;Password=lin32ledi;";
+    private static string ConnStr = "Server=172.16.109.1;Database=stocksdb;User ID=root;Password=lin32ledi;";
+//    private static string ConnStr = "Server=192.168.1.148;Database=stocksdb;User ID=root;Password=lin32ledi;";
 
 
     public class StockData

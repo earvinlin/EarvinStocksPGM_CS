@@ -40,7 +40,7 @@ namespace EarvinStocksPGM.Modules
                 // (FROM TAIWAN_DATA_POLARIS_STOCKS) 欄位順序：日期, 開盤, 最高, 最低, 收盤, 成交量, 融資買進(張數), 融券賣出(張數), 外資庫存, 投信庫存, 自營商庫存, 法人庫存 
                 //--                string sql = "SELECT DATE, START_PRICE, HIGH_PRICE, LOW_PRICE, END_PRICE, VOLUME, MARGIN_PURCHASE, SHORT_SELLING, " +
                 string sql = "SELECT DATE, START_PRICE, HIGH_PRICE, LOW_PRICE, END_PRICE, VOLUME, MARGIN_PURCHASE, SHORT_SELLING, " +
-                    "foreign_stock, sit_and_cb_stock, self_employed_stock, legal_person_stock FROM TAIWAN_DATA_POLARIS_STOCKS " +
+                    "foreign_stock, sit_and_cb_stock, self_employed_stock, legal_person_stock FROM stocksdb.TAIWAN_DATA_POLARIS_STOCKS " +
                     "WHERE STOCK_NO = @stock_no ORDER BY DATE ";
                 // 20261213 優化
                 // MySqlCommand cmd = new MySqlCommand(sql, conn);
